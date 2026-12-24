@@ -842,6 +842,64 @@ input[type=date]{color-scheme:dark}
   .order-btns{flex-wrap:nowrap}.order-wa-btn{font-size:.86rem;padding:.7rem .5rem;flex:1}
   .order-tags{display:none}
 }
+
+/* ================================================================
+   VENTANA DE DETALLE (servicios y proyectos)
+   ================================================================ */
+.service-card[data-svc],.proj{cursor:pointer}
+.svc-btns{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.svc-more{display:inline-flex;align-items:center;gap:.45rem;background:var(--ink);border:1px solid var(--ink);color:#fff;padding:.6rem 1rem;border-radius:999px;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;transition:background .3s,border-color .3s}
+.svc-more:hover{background:var(--blue);border-color:var(--blue)}
+.svc-more .ic{width:15px;height:15px}
+.proj-more{position:absolute;z-index:3;top:.8rem;right:.8rem;min-height:40px;display:inline-flex;align-items:center;gap:.4rem;border:0;border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:.84rem;font-weight:600;padding:.5rem .95rem;cursor:pointer;transition:background .3s,color .3s}
+.proj-more:hover{background:var(--ink);color:#fff}
+.det{position:fixed;inset:0;z-index:99990;display:none;align-items:center;justify-content:center;padding:1.5rem;background:rgba(5,7,15,.72)}
+.det.open{display:flex}
+.det-box{position:relative;display:flex;flex-direction:column;width:min(720px,100%);max-height:min(88vh,860px);background:#fff;color:var(--text);border-radius:var(--r);overflow:hidden;box-shadow:0 60px 120px -40px rgba(0,0,0,.7);animation:detIn .35s var(--ease)}
+@keyframes detIn{from{opacity:0;transform:translateY(24px)}}
+html.reduced .det-box{animation:none}
+.det-x{position:absolute;z-index:2;top:1rem;right:1rem;width:44px;height:44px;border:0;border-radius:50%;background:var(--paper);color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer}
+.det-x:hover{background:var(--ink);color:#fff}
+.det-body{overflow-y:auto;overscroll-behavior:contain;padding:2rem 2rem 1.6rem}
+.det-head{display:flex;gap:1rem;align-items:center;padding-right:3.2rem;margin-bottom:1rem}
+.det-ico{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:#e9effd;color:var(--blue)}
+.det-ico .ic{width:26px;height:26px}
+.det h3{font-family:var(--display);font-size:clamp(1.35rem,2.6vw,1.75rem);font-weight:700;letter-spacing:-.03em;line-height:1.12}
+.det h4{font-family:var(--display);font-size:1.08rem;font-weight:700;letter-spacing:-.02em;margin:1.6rem 0 .8rem}
+.det p{color:var(--muted);line-height:1.6}
+.det .proj-tags{margin:0 0 1rem}
+.det-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.55rem 1.4rem;padding:0;margin:0}
+.det-list li{position:relative;padding-left:1.5rem;font-size:.95rem;line-height:1.5}
+.det-list li::before{content:'\2713';position:absolute;left:0;color:var(--gold-ink);font-weight:700}
+.det-cases{display:grid;gap:.55rem;border:0;padding:0;margin:0}
+.det-case{display:flex;align-items:center;gap:.9rem;min-height:60px;padding:.75rem 1rem;border:1px solid rgba(13,20,36,.16);border-radius:16px;cursor:pointer;transition:border-color .25s,background .25s}
+.det-case:hover{border-color:var(--gold-ink)}
+.det-case:has(input:checked){border-color:var(--gold-ink);background:#fbf6ea}
+.det-case:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:2px}
+.det-case input{flex:none;width:20px;height:20px;accent-color:#8a5f14}
+.det-case b{display:block;font-size:1rem;line-height:1.3}
+.det-case small{display:block;color:var(--muted);font-size:.86rem;line-height:1.4;margin-top:.1rem}
+.det-err{color:#b42318;font-weight:600;font-size:.92rem;min-height:1.4em;margin:.6rem 0 .2rem}
+.det-cta{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.det-go{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:48px;padding:.75rem 1.4rem;border:1px solid var(--ink);border-radius:999px;background:var(--ink);color:#fff;font:inherit;font-size:.95rem;font-weight:600;text-decoration:none;cursor:pointer;transition:background .3s,border-color .3s,color .3s}
+.det-go:hover{background:var(--blue);border-color:var(--blue)}
+.det-go .ic{width:17px;height:17px}
+.det-go.gold{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.det-go.gold:hover{background:var(--gold-2);border-color:var(--gold-2)}
+.det-go.line{background:transparent;color:var(--text);border-color:rgba(13,20,36,.22)}
+.det-go.line:hover{border-color:var(--blue);color:var(--blue)}
+.det-go.line.added{background:var(--blue);border-color:var(--blue);color:#fff}
+.det-emp{margin-top:1.8rem;padding:1.3rem;border-radius:18px;background:var(--paper)}
+.det-emp h4{margin-top:0}
+.det-emp .det-cta,.det-foot{margin-top:1.2rem}
+@media (max-width:640px){
+  .service-card .svc-btns{grid-column:1/-1}
+  .det{padding:0;align-items:flex-end}
+  .det-box{max-height:92vh;max-height:92dvh;border-radius:24px 24px 0 0}
+  .det-body{padding:1.5rem 1.2rem 1.4rem}
+  .det-list{grid-template-columns:1fr}
+  .det-cta .det-go{width:100%}
+}
 </style>
 </head>
 <body>
@@ -906,6 +964,15 @@ input[type=date]{color-scheme:dark}
 </div>
 
 <!-- CURSOR -->
+<script>
+/* Seguro: si a los 5 segundos la entrada no terminó, la portada se muestra igual. */
+setTimeout(function(){
+  var l=document.getElementById('loader'),h=document.querySelector('.hero-sub');
+  if(!l&&h&&getComputedStyle(h).opacity>.5)return;
+  if(l){l.remove();document.documentElement.classList.remove('anim');}
+  document.querySelectorAll('[data-hero],.hl-line>span,#artCard').forEach(function(e){e.style.opacity='1';e.style.transform='none';});
+},5000);
+</script>
 <div class="cursor-dot" aria-hidden="true"></div>
 <div class="cursor-ring" aria-hidden="true"><span>Ver</span></div>
 
@@ -998,6 +1065,9 @@ input[type=date]{color-scheme:dark}
   </div>
 </div>
 
+<div class="det" id="det" role="dialog" aria-modal="true" aria-labelledby="detT" data-lenis-prevent>
+  <div class="det-box"><button class="det-x" id="detX" type="button" aria-label="Cerrar">×</button><div class="det-body" id="detBody" tabindex="-1"></div></div>
+</div>
 <div class="cert-modal" id="certModal" role="dialog" aria-modal="true" aria-label="Certificado" data-lenis-prevent>
   <button class="cert-modal-close" id="certModalClose" aria-label="Cerrar">×</button>
   <img id="certModalImg" src="" alt="">
@@ -1065,15 +1135,15 @@ input[type=date]{color-scheme:dark}
     </div>
     <div class="svc-pane" id="paneC">
     <div class="svc-grid">
-      <div class="service-card" id="svc-0" data-reveal><div class="svc-top"><div class="svc-icon"><svg class="ic"><use href="#i-wallet"/></svg></div><span class="svc-num">01</span></div><h3>Consultoría en Recuperación de Cartera</h3><p>Estrategias y procesos profesionales para mejorar la recuperación de deuda y optimizar el flujo de caja.</p><button class="service-add-btn" onclick="toggleService(0,this)"><span>+</span> Agregar al pedido</button></div>
-      <div class="service-card" id="svc-1" data-reveal><div class="svc-top"><div class="svc-icon"><svg class="ic"><use href="#i-dash"/></svg></div><span class="svc-num">02</span></div><h3>Analítica Empresarial &amp; Dashboards</h3><p>Diseño de tableros ejecutivos y herramientas de BI para monitoreo estratégico en tiempo real.</p><button class="service-add-btn" onclick="toggleService(1,this)"><span>+</span> Agregar al pedido</button></div>
-      <div class="service-card" id="svc-2" data-reveal><div class="svc-top"><div class="svc-icon"><svg class="ic"><use href="#i-chip"/></svg></div><span class="svc-num">03</span></div><h3>Implementación de IA en Procesos</h3><p>Automatización inteligente y soluciones de inteligencia artificial adaptadas a las operaciones de su empresa.</p><button class="service-add-btn" onclick="toggleService(2,this)"><span>+</span> Agregar al pedido</button></div>
-      <div class="service-card" id="svc-3" data-reveal><div class="svc-top"><div class="svc-icon"><svg class="ic"><use href="#i-code"/></svg></div><span class="svc-num">04</span></div><h3>Desarrollo Web Corporativo</h3><p>Diseño y desarrollo de sitios web modernos, funcionales y optimizados para generar confianza y conversiones.</p><button class="service-add-btn" onclick="toggleService(3,this)"><span>+</span> Agregar al pedido</button></div>
-      <div class="service-card" id="svc-4" data-reveal><div class="svc-top"><div class="svc-icon"><svg class="ic"><use href="#i-palette"/></svg></div><span class="svc-num">05</span></div><h3>Identidad Visual &amp; Branding</h3><p>Creación de identidad corporativa, diseño de marca y activos visuales profesionales alineados a su posicionamiento.</p><button class="service-add-btn" onclick="toggleService(4,this)"><span>+</span> Agregar al pedido</button></div>
-      <div class="service-card" id="svc-5" data-reveal><div class="svc-top"><div class="svc-icon"><svg class="ic"><use href="#i-video"/></svg></div><span class="svc-num">06</span></div><h3>Contenido Digital con IA</h3><p>Producción de videos promocionales, imágenes y contenido audiovisual generado con inteligencia artificial.</p><button class="service-add-btn" onclick="toggleService(5,this)"><span>+</span> Agregar al pedido</button></div>
-      <div class="service-card" id="svc-6" data-reveal><div class="svc-top"><div class="svc-icon"><svg class="ic"><use href="#i-cap"/></svg></div><span class="svc-num">07</span></div><h3>Capacitación &amp; Desarrollo Empresarial</h3><p>Programas de formación en estrategia, analítica de datos e IA para equipos directivos y de gestión.</p><button class="service-add-btn" onclick="toggleService(6,this)"><span>+</span> Agregar al pedido</button></div>
-      <div class="service-card" id="svc-7" data-reveal><div class="svc-top"><div class="svc-icon"><svg class="ic"><use href="#i-music"/></svg></div><span class="svc-num">08</span></div><h3>Branding Sonoro Corporativo</h3><p>Producción de música e identidad sonora personalizada para reforzar el posicionamiento de su marca.</p><button class="service-add-btn" onclick="toggleService(7,this)"><span>+</span> Agregar al pedido</button></div>
-      <div class="service-card" id="svc-8" data-reveal><div class="svc-top"><div class="svc-icon"><svg class="ic"><use href="#i-search"/></svg></div><span class="svc-num">09</span></div><h3>Diagnóstico Empresarial Integral</h3><p>Evaluación completa: procesos, tecnología, datos y estrategia, con hoja de ruta personalizada de mejoras.</p><button class="service-add-btn" onclick="toggleService(8,this)"><span>+</span> Agregar al pedido</button></div>
+      <div class="service-card" id="svc-0" data-svc="cartera" data-reveal><div class="svc-top"><div class="svc-icon"><svg class="ic"><use href="#i-wallet"/></svg></div><span class="svc-num">01</span></div><h3>Consultoría en Recuperación de Cartera</h3><p>Estrategias y procesos profesionales para mejorar la recuperación de deuda y optimizar el flujo de caja.</p><div class="svc-btns"><button class="svc-more" type="button" aria-haspopup="dialog">Elegir mi caso <svg class="ic"><use href="#i-arrow"/></svg></button></div></div>
+      <div class="service-card" id="svc-1" data-svc="analitica" data-reveal><div class="svc-top"><div class="svc-icon"><svg class="ic"><use href="#i-dash"/></svg></div><span class="svc-num">02</span></div><h3>Analítica Empresarial &amp; Dashboards</h3><p>Diseño de tableros ejecutivos y herramientas de BI para monitoreo estratégico en tiempo real.</p><div class="svc-btns"><button class="svc-more" type="button" aria-haspopup="dialog">Ver detalle</button><button class="service-add-btn" onclick="toggleService(1,this)"><span>+</span> Agregar al pedido</button></div></div>
+      <div class="service-card" id="svc-2" data-svc="ia" data-reveal><div class="svc-top"><div class="svc-icon"><svg class="ic"><use href="#i-chip"/></svg></div><span class="svc-num">03</span></div><h3>Implementación de IA en Procesos</h3><p>Automatización inteligente y soluciones de inteligencia artificial adaptadas a las operaciones de su empresa.</p><div class="svc-btns"><button class="svc-more" type="button" aria-haspopup="dialog">Ver detalle</button><button class="service-add-btn" onclick="toggleService(2,this)"><span>+</span> Agregar al pedido</button></div></div>
+      <div class="service-card" id="svc-3" data-svc="web" data-reveal><div class="svc-top"><div class="svc-icon"><svg class="ic"><use href="#i-code"/></svg></div><span class="svc-num">04</span></div><h3>Desarrollo Web Corporativo</h3><p>Diseño y desarrollo de sitios web modernos, funcionales y optimizados para generar confianza y conversiones.</p><div class="svc-btns"><button class="svc-more" type="button" aria-haspopup="dialog">Ver detalle</button><button class="service-add-btn" onclick="toggleService(3,this)"><span>+</span> Agregar al pedido</button></div></div>
+      <div class="service-card" id="svc-4" data-svc="marca" data-reveal><div class="svc-top"><div class="svc-icon"><svg class="ic"><use href="#i-palette"/></svg></div><span class="svc-num">05</span></div><h3>Identidad Visual &amp; Branding</h3><p>Creación de identidad corporativa, diseño de marca y activos visuales profesionales alineados a su posicionamiento.</p><div class="svc-btns"><button class="svc-more" type="button" aria-haspopup="dialog">Ver detalle</button><button class="service-add-btn" onclick="toggleService(4,this)"><span>+</span> Agregar al pedido</button></div></div>
+      <div class="service-card" id="svc-5" data-svc="contenido" data-reveal><div class="svc-top"><div class="svc-icon"><svg class="ic"><use href="#i-video"/></svg></div><span class="svc-num">06</span></div><h3>Contenido Digital con IA</h3><p>Producción de videos promocionales, imágenes y contenido audiovisual generado con inteligencia artificial.</p><div class="svc-btns"><button class="svc-more" type="button" aria-haspopup="dialog">Ver detalle</button><button class="service-add-btn" onclick="toggleService(5,this)"><span>+</span> Agregar al pedido</button></div></div>
+      <div class="service-card" id="svc-6" data-svc="capacitacion" data-reveal><div class="svc-top"><div class="svc-icon"><svg class="ic"><use href="#i-cap"/></svg></div><span class="svc-num">07</span></div><h3>Capacitación &amp; Desarrollo Empresarial</h3><p>Programas de formación en estrategia, analítica de datos e IA para equipos directivos y de gestión.</p><div class="svc-btns"><button class="svc-more" type="button" aria-haspopup="dialog">Ver detalle</button><button class="service-add-btn" onclick="toggleService(6,this)"><span>+</span> Agregar al pedido</button></div></div>
+      <div class="service-card" id="svc-7" data-svc="sonoro" data-reveal><div class="svc-top"><div class="svc-icon"><svg class="ic"><use href="#i-music"/></svg></div><span class="svc-num">08</span></div><h3>Branding Sonoro Corporativo</h3><p>Producción de música e identidad sonora personalizada para reforzar el posicionamiento de su marca.</p><div class="svc-btns"><button class="svc-more" type="button" aria-haspopup="dialog">Ver detalle</button><button class="service-add-btn" onclick="toggleService(7,this)"><span>+</span> Agregar al pedido</button></div></div>
+      <div class="service-card" id="svc-8" data-svc="diagnostico" data-reveal><div class="svc-top"><div class="svc-icon"><svg class="ic"><use href="#i-search"/></svg></div><span class="svc-num">09</span></div><h3>Diagnóstico Empresarial Integral</h3><p>Evaluación completa: procesos, tecnología, datos y estrategia, con hoja de ruta personalizada de mejoras.</p><div class="svc-btns"><button class="svc-more" type="button" aria-haspopup="dialog">Ver detalle</button><button class="service-add-btn" onclick="toggleService(8,this)"><span>+</span> Agregar al pedido</button></div></div>
     </div>
   </div>
     <div class="svc-pane" id="especialidades" hidden>
@@ -1145,51 +1215,51 @@ input[type=date]{color-scheme:dark}
   </div>
   <div class="proj-track" id="projTrack" data-cursor="Arrastra">
     <article class="proj">
-      <div class="proj-vis" style="--bg:linear-gradient(135deg,#12307e,#2f6bff)"><div class="blob"></div><svg class="ic big"><use href="#i-store"/></svg><div class="mock"><i></i><i></i><i></i><div class="bars"><b style="height:40%"></b><b style="height:70%"></b><b style="height:55%"></b><b style="height:90%"></b><b style="height:65%"></b></div></div></div>
+      <div class="proj-vis" data-cursor="Abrir" style="--bg:linear-gradient(135deg,#12307e,#2f6bff)"><button class="proj-more" type="button" aria-haspopup="dialog">Ver detalle</button><div class="blob"></div><svg class="ic big"><use href="#i-store"/></svg><div class="mock"><i></i><i></i><i></i><div class="bars"><b style="height:40%"></b><b style="height:70%"></b><b style="height:55%"></b><b style="height:90%"></b><b style="height:65%"></b></div></div></div>
       <div class="proj-body"><h3>ElhyAi MicroTienda</h3><div class="proj-tags"><span>SaaS</span><span>Firebase</span><span>Multiempresa</span></div><p>Sistema para tiendas de barrio y minimarkets: ventas, caja, inventario y control de fiados.</p><a class="proj-cta" href="https://wa.me/593992530995?text=Hola%20Christian%2C%20quiero%20una%20demo%20de%20ElhyAi%20MicroTienda." target="_blank" rel="noopener">Pedir demo <svg class="ic"><use href="#i-ext"/></svg></a></div>
     </article>
     <article class="proj">
-      <div class="proj-vis" style="--bg:linear-gradient(135deg,#0a1c4a,#3f7be0)"><div class="blob"></div><svg class="ic big"><use href="#i-msg"/></svg><div class="mock"><i></i><i></i><i></i><div class="bars"><b style="height:55%"></b><b style="height:75%"></b><b style="height:45%"></b><b style="height:90%"></b><b style="height:65%"></b></div></div></div>
+      <div class="proj-vis" data-cursor="Abrir" style="--bg:linear-gradient(135deg,#0a1c4a,#3f7be0)"><button class="proj-more" type="button" aria-haspopup="dialog">Ver detalle</button><div class="blob"></div><svg class="ic big"><use href="#i-msg"/></svg><div class="mock"><i></i><i></i><i></i><div class="bars"><b style="height:55%"></b><b style="height:75%"></b><b style="height:45%"></b><b style="height:90%"></b><b style="height:65%"></b></div></div></div>
       <div class="proj-body"><h3>ElhyAi Mensajería</h3><div class="proj-tags"><span>WhatsApp</span><span>Campañas</span><span>Empresas</span></div><p>Envío masivo y organizado de mensajes por WhatsApp para campañas de cobranza, ventas y avisos a clientes.</p><a class="proj-cta" href="https://wa.me/593992530995?text=Hola%20Christian%2C%20quiero%20una%20demo%20de%20ElhyAi%20Mensajer%C3%ADa%20para%20mi%20empresa." target="_blank" rel="noopener">Pedir demo <svg class="ic"><use href="#i-ext"/></svg></a></div>
     </article>
     <article class="proj">
-      <div class="proj-vis" style="--bg:linear-gradient(135deg,#0d2a66,#4fb4e8)"><div class="blob"></div><svg class="ic big"><use href="#i-chip"/></svg><div class="mock"><i></i><i></i><i></i><div class="bars"><b style="height:60%"></b><b style="height:80%"></b><b style="height:50%"></b><b style="height:95%"></b><b style="height:70%"></b></div></div></div>
+      <div class="proj-vis" data-cursor="Abrir" style="--bg:linear-gradient(135deg,#0d2a66,#4fb4e8)"><button class="proj-more" type="button" aria-haspopup="dialog">Ver detalle</button><div class="blob"></div><svg class="ic big"><use href="#i-chip"/></svg><div class="mock"><i></i><i></i><i></i><div class="bars"><b style="height:60%"></b><b style="height:80%"></b><b style="height:50%"></b><b style="height:95%"></b><b style="height:70%"></b></div></div></div>
       <div class="proj-body"><h3>Chatbots Automatizados</h3><div class="proj-tags"><span>IA</span><span>Atención 24/7</span><span>WhatsApp y web</span></div><p>Asistentes virtuales que responden a sus clientes las 24 horas, captan datos de contacto y derivan a un asesor cuando hace falta.</p><a class="proj-cta" href="https://wa.me/593992530995?text=Hola%20Christian%2C%20quiero%20un%20chatbot%20automatizado%20para%20mi%20empresa." target="_blank" rel="noopener">Quiero un chatbot <svg class="ic"><use href="#i-ext"/></svg></a></div>
     </article>
     <article class="proj">
-      <div class="proj-vis" style="--bg:linear-gradient(135deg,#12307e,#2f6bff)"><div class="blob"></div><svg class="ic big"><use href="#i-wallet"/></svg><div class="mock"><i></i><i></i><i></i><div class="bars"><b style="height:55%"></b><b style="height:75%"></b><b style="height:45%"></b><b style="height:90%"></b><b style="height:65%"></b></div></div></div>
+      <div class="proj-vis" data-cursor="Abrir" style="--bg:linear-gradient(135deg,#12307e,#2f6bff)"><button class="proj-more" type="button" aria-haspopup="dialog">Ver detalle</button><div class="blob"></div><svg class="ic big"><use href="#i-wallet"/></svg><div class="mock"><i></i><i></i><i></i><div class="bars"><b style="height:55%"></b><b style="height:75%"></b><b style="height:45%"></b><b style="height:90%"></b><b style="height:65%"></b></div></div></div>
       <div class="proj-body"><h3>Recuperación de Cartera Vencida</h3><div class="proj-tags"><span>Cobranza</span><span>Estrategia</span><span>Flujo de caja</span></div><p>Estrategias, procesos y herramientas para priorizar y recuperar cartera vencida con mejores resultados.</p><a class="proj-cta soft" href="https://wa.me/593992530995?text=Hola%20Christian%2C%20necesito%20ayuda%20con%20la%20recuperaci%C3%B3n%20de%20cartera%20vencida%20de%20mi%20empresa." target="_blank" rel="noopener">Quiero recuperar cartera <svg class="ic"><use href="#i-ext"/></svg></a></div>
     </article>
     <article class="proj">
-      <div class="proj-vis" style="--bg:linear-gradient(135deg,#0a1c4a,#3f7be0)"><div class="blob"></div><svg class="ic big"><use href="#i-target"/></svg><div class="mock"><i></i><i></i><i></i><div class="bars"><b style="height:30%"></b><b style="height:55%"></b><b style="height:75%"></b><b style="height:60%"></b><b style="height:85%"></b></div></div></div>
+      <div class="proj-vis" data-cursor="Abrir" style="--bg:linear-gradient(135deg,#0a1c4a,#3f7be0)"><button class="proj-more" type="button" aria-haspopup="dialog">Ver detalle</button><div class="blob"></div><svg class="ic big"><use href="#i-target"/></svg><div class="mock"><i></i><i></i><i></i><div class="bars"><b style="height:30%"></b><b style="height:55%"></b><b style="height:75%"></b><b style="height:60%"></b><b style="height:85%"></b></div></div></div>
       <div class="proj-body"><h3>Seguimiento de Cobranza</h3><div class="proj-tags"><span>Dashboards</span><span>KPIs</span><span>Tiempo real</span></div><p>App de seguimiento diario de metas por cobrador, zona y tienda para equipos de recuperación de cartera.</p><a class="proj-cta soft" href="https://wa.me/593992530995?text=Hola%20Christian%2C%20me%20interesa%20una%20app%20de%20seguimiento%20de%20cobranza." target="_blank" rel="noopener">Quiero uno así <svg class="ic"><use href="#i-ext"/></svg></a></div>
     </article>
     <article class="proj">
-      <div class="proj-vis" style="--bg:linear-gradient(135deg,#0d2a66,#4fb4e8)"><div class="blob"></div><svg class="ic big"><use href="#i-users"/></svg><div class="mock"><i></i><i></i><i></i><div class="bars"><b style="height:55%"></b><b style="height:75%"></b><b style="height:45%"></b><b style="height:90%"></b><b style="height:65%"></b></div></div></div>
+      <div class="proj-vis" data-cursor="Abrir" style="--bg:linear-gradient(135deg,#0d2a66,#4fb4e8)"><button class="proj-more" type="button" aria-haspopup="dialog">Ver detalle</button><div class="blob"></div><svg class="ic big"><use href="#i-users"/></svg><div class="mock"><i></i><i></i><i></i><div class="bars"><b style="height:55%"></b><b style="height:75%"></b><b style="height:45%"></b><b style="height:90%"></b><b style="height:65%"></b></div></div></div>
       <div class="proj-body"><h3>App para Equipos de Ventas</h3><div class="proj-tags"><span>Ventas en línea</span><span>Equipos</span><span>Metas</span></div><p>App para que los equipos comerciales registren clientes, pedidos y avances de metas en línea desde el celular.</p><a class="proj-cta soft" href="https://wa.me/593992530995?text=Hola%20Christian%2C%20me%20interesa%20una%20app%20para%20mi%20equipo%20de%20ventas." target="_blank" rel="noopener">Quiero uno así <svg class="ic"><use href="#i-ext"/></svg></a></div>
     </article>
     <article class="proj">
-      <div class="proj-vis" style="--bg:linear-gradient(135deg,#12307e,#2f6bff)"><div class="blob"></div><svg class="ic big"><use href="#i-pin"/></svg><div class="mock"><i></i><i></i><i></i><div class="bars"><b style="height:50%"></b><b style="height:65%"></b><b style="height:40%"></b><b style="height:80%"></b><b style="height:60%"></b></div></div></div>
+      <div class="proj-vis" data-cursor="Abrir" style="--bg:linear-gradient(135deg,#12307e,#2f6bff)"><button class="proj-more" type="button" aria-haspopup="dialog">Ver detalle</button><div class="blob"></div><svg class="ic big"><use href="#i-pin"/></svg><div class="mock"><i></i><i></i><i></i><div class="bars"><b style="height:50%"></b><b style="height:65%"></b><b style="height:40%"></b><b style="height:80%"></b><b style="height:60%"></b></div></div></div>
       <div class="proj-body"><h3>GPS de Equipos de Campo</h3><div class="proj-tags"><span>Mapas</span><span>Geolocalización</span><span>Supervisión</span></div><p>Rastreo en mapa del personal de campo para supervisar rutas y cobertura por zona.</p><a class="proj-cta soft" href="https://wa.me/593992530995?text=Hola%20Christian%2C%20me%20interesa%20un%20sistema%20GPS%20para%20mi%20equipo." target="_blank" rel="noopener">Quiero uno así <svg class="ic"><use href="#i-ext"/></svg></a></div>
     </article>
     <article class="proj">
-      <div class="proj-vis" style="--bg:linear-gradient(135deg,#0a1c4a,#3f7be0)"><div class="blob"></div><svg class="ic big"><use href="#i-globe"/></svg><div class="mock"><i></i><i></i><i></i><div class="bars"><b style="height:55%"></b><b style="height:75%"></b><b style="height:45%"></b><b style="height:90%"></b><b style="height:65%"></b></div></div></div>
+      <div class="proj-vis" data-cursor="Abrir" style="--bg:linear-gradient(135deg,#0a1c4a,#3f7be0)"><button class="proj-more" type="button" aria-haspopup="dialog">Ver detalle</button><div class="blob"></div><svg class="ic big"><use href="#i-globe"/></svg><div class="mock"><i></i><i></i><i></i><div class="bars"><b style="height:55%"></b><b style="height:75%"></b><b style="height:45%"></b><b style="height:90%"></b><b style="height:65%"></b></div></div></div>
       <div class="proj-body"><h3>Milagro Conecta</h3><div class="proj-tags"><span>App local</span><span>Directorio</span><span>Cantón Milagro</span></div><p>App para el cantón Milagro que conecta a la comunidad con negocios y profesionales locales.</p><a class="proj-cta soft" href="https://wa.me/593992530995?text=Hola%20Christian%2C%20quiero%20informaci%C3%B3n%20sobre%20Milagro%20Conecta." target="_blank" rel="noopener">Quiero aparecer <svg class="ic"><use href="#i-ext"/></svg></a></div>
     </article>
     <article class="proj">
-      <div class="proj-vis" style="--bg:linear-gradient(135deg,#0d2a66,#4fb4e8)"><div class="blob"></div><svg class="ic big"><use href="#i-video"/></svg><div class="mock"><i></i><i></i><i></i><div class="bars"><b style="height:55%"></b><b style="height:75%"></b><b style="height:45%"></b><b style="height:90%"></b><b style="height:65%"></b></div></div></div>
+      <div class="proj-vis" data-cursor="Abrir" style="--bg:linear-gradient(135deg,#0d2a66,#4fb4e8)"><button class="proj-more" type="button" aria-haspopup="dialog">Ver detalle</button><div class="blob"></div><svg class="ic big"><use href="#i-video"/></svg><div class="mock"><i></i><i></i><i></i><div class="bars"><b style="height:55%"></b><b style="height:75%"></b><b style="height:45%"></b><b style="height:90%"></b><b style="height:65%"></b></div></div></div>
       <div class="proj-body"><h3>Videos e Imágenes Publicitarias</h3><div class="proj-tags"><span>Publicidad</span><span>IA</span><span>Redes sociales</span></div><p>Videos promocionales e imágenes publicitarias creadas con inteligencia artificial para vender más en redes.</p><a class="proj-cta soft" href="https://wa.me/593992530995?text=Hola%20Christian%2C%20quiero%20cotizar%20videos%20e%20im%C3%A1genes%20publicitarias." target="_blank" rel="noopener">Cotizar contenido <svg class="ic"><use href="#i-ext"/></svg></a></div>
     </article>
     <article class="proj">
-      <div class="proj-vis" style="--bg:linear-gradient(135deg,#12307e,#2f6bff)"><div class="blob"></div><svg class="ic big"><use href="#i-music"/></svg><div class="mock"><i></i><i></i><i></i><div class="bars"><b style="height:55%"></b><b style="height:75%"></b><b style="height:45%"></b><b style="height:90%"></b><b style="height:65%"></b></div></div></div>
+      <div class="proj-vis" data-cursor="Abrir" style="--bg:linear-gradient(135deg,#12307e,#2f6bff)"><button class="proj-more" type="button" aria-haspopup="dialog">Ver detalle</button><div class="blob"></div><svg class="ic big"><use href="#i-music"/></svg><div class="mock"><i></i><i></i><i></i><div class="bars"><b style="height:55%"></b><b style="height:75%"></b><b style="height:45%"></b><b style="height:90%"></b><b style="height:65%"></b></div></div></div>
       <div class="proj-body"><h3>Branding Musical</h3><div class="proj-tags"><span>Música</span><span>Jingles</span><span>Identidad sonora</span></div><p>Canciones, jingles e identidad sonora personalizada para que su marca se reconozca y se recuerde.</p><a class="proj-cta soft" href="https://wa.me/593992530995?text=Hola%20Christian%2C%20quiero%20cotizar%20branding%20musical%20para%20mi%20marca." target="_blank" rel="noopener">Cotizar música <svg class="ic"><use href="#i-ext"/></svg></a></div>
     </article>
     <article class="proj">
-      <div class="proj-vis" style="--bg:linear-gradient(135deg,#0a1c4a,#3f7be0)"><div class="blob"></div><svg class="ic big"><use href="#i-play"/></svg><div class="mock"><i></i><i></i><i></i><div class="bars"><b style="height:70%"></b><b style="height:50%"></b><b style="height:90%"></b><b style="height:65%"></b><b style="height:75%"></b></div></div></div>
+      <div class="proj-vis" data-cursor="Abrir" style="--bg:linear-gradient(135deg,#0a1c4a,#3f7be0)"><button class="proj-more" type="button" aria-haspopup="dialog">Ver detalle</button><div class="blob"></div><svg class="ic big"><use href="#i-play"/></svg><div class="mock"><i></i><i></i><i></i><div class="bars"><b style="height:70%"></b><b style="height:50%"></b><b style="height:90%"></b><b style="height:65%"></b><b style="height:75%"></b></div></div></div>
       <div class="proj-body"><h3>ElhyAI Academy</h3><div class="proj-tags"><span>E-learning</span><span>Cursos</span><span>Plataforma</span></div><p>Plataforma propia de cursos en línea sobre inteligencia artificial y herramientas digitales.</p><a class="proj-cta" href="https://academy.elhyai.com" target="_blank" rel="noopener">Ver en vivo <svg class="ic"><use href="#i-ext"/></svg></a></div>
     </article>
     <article class="proj">
-      <div class="proj-vis" style="--bg:linear-gradient(135deg,#0d2a66,#4fb4e8)"><div class="blob"></div><svg class="ic big"><use href="#i-school"/></svg><div class="mock"><i></i><i></i><i></i><div class="bars"><b style="height:45%"></b><b style="height:60%"></b><b style="height:50%"></b><b style="height:85%"></b><b style="height:70%"></b></div></div></div>
+      <div class="proj-vis" data-cursor="Abrir" style="--bg:linear-gradient(135deg,#0d2a66,#4fb4e8)"><button class="proj-more" type="button" aria-haspopup="dialog">Ver detalle</button><div class="blob"></div><svg class="ic big"><use href="#i-school"/></svg><div class="mock"><i></i><i></i><i></i><div class="bars"><b style="height:45%"></b><b style="height:60%"></b><b style="height:50%"></b><b style="height:85%"></b><b style="height:70%"></b></div></div></div>
       <div class="proj-body"><h3>EDUCONTROL 360</h3><div class="proj-tags"><span>En desarrollo</span><span>Educación</span><span>SaaS</span></div><p>Plataforma de gestión educativa para colegios particulares: académico, pagos y comunicación.</p><a class="proj-cta soft" href="https://wa.me/593992530995?text=Hola%20Christian%2C%20quiero%20saber%20m%C3%A1s%20de%20EDUCONTROL%20360." target="_blank" rel="noopener">Consultar por EDUCONTROL <svg class="ic"><use href="#i-ext"/></svg></a></div>
     </article>
   </div>
@@ -1783,6 +1853,114 @@ function sendOrderToWhatsApp(){
 </script>
 
 <!-- ============================================================
+     VENTANAS DE DETALLE — servicios y proyectos
+     ============================================================ -->
+<script>
+(function(){
+  const WAC='593992530995',WAL='593969554601';
+  const SERV={
+    cartera:{n:0},
+    analitica:{n:1,inc:['Tableros ejecutivos','Indicadores (KPI) estratégicos','Analítica predictiva','Monitoreo en tiempo real']},
+    ia:{n:2,inc:['Automatización inteligente de procesos','Modelos predictivos','Chatbots para WhatsApp y web','Soluciones adaptadas a su operación']},
+    web:{n:3,inc:['Sitios web modernos y funcionales','Diseño que genera confianza','Optimización para conseguir clientes','Presencia digital de nivel corporativo']},
+    marca:{n:4,inc:['Identidad corporativa','Diseño de marca','Activos visuales profesionales','Alineación con su posicionamiento']},
+    contenido:{n:5,inc:['Videos promocionales','Imágenes publicitarias','Contenido audiovisual con IA','Piezas para redes sociales']},
+    capacitacion:{n:6,inc:['Formación en estrategia','Analítica de datos','Inteligencia artificial','Para equipos directivos y de gestión']},
+    sonoro:{n:7,inc:['Canciones para su marca','Jingles','Identidad sonora personalizada']},
+    diagnostico:{n:8,inc:['Revisión de procesos','Revisión de tecnología','Revisión de datos y estrategia','Hoja de ruta personalizada de mejoras']}
+  };
+  const CASOS=[
+    ['Me llaman y me escriben para cobrarme','Llamadas, mensajes o visitas de cobradores'],
+    ['Tengo cuotas atrasadas','De un préstamo, una tarjeta o una compra a crédito'],
+    ['Me notificaron una coactiva','El cobro viene de una entidad pública'],
+    ['Me retuvieron la cuenta o el sueldo','No puede usar su dinero o le descuentan del rol'],
+    ['Me demandaron por una deuda','Recibió una demanda o una citación judicial']
+  ];
+  const PROY={
+    'ElhyAi MicroTienda':['Ventas','Caja','Inventario','Control de fiados'],
+    'ElhyAi Mensajería':['Campañas de cobranza','Campañas de ventas','Avisos a clientes'],
+    'Chatbots Automatizados':['Responde las 24 horas','Capta datos de contacto','Deriva a un asesor cuando hace falta'],
+    'Recuperación de Cartera Vencida':['Prioriza la cartera vencida','Estrategias y procesos de cobro','Herramientas de recuperación'],
+    'Seguimiento de Cobranza':['Metas diarias por cobrador','Metas por zona','Metas por tienda'],
+    'App para Equipos de Ventas':['Registro de clientes','Registro de pedidos','Avance de metas en línea','Uso desde el celular'],
+    'GPS de Equipos de Campo':['Personal de campo en el mapa','Supervisión de rutas','Cobertura por zona'],
+    'Milagro Conecta':['Negocios locales','Profesionales locales','Hecha para el cantón Milagro'],
+    'Videos e Imágenes Publicitarias':['Videos promocionales','Imágenes publicitarias','Piezas para redes sociales'],
+    'Branding Musical':['Canciones','Jingles','Identidad sonora personalizada'],
+    'ElhyAI Academy':['Cursos en línea','Inteligencia artificial','Herramientas digitales'],
+    'EDUCONTROL 360':['Gestión académica','Pagos','Comunicación']
+  };
+  const $=i=>document.getElementById(i),esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+  const ic=n=>`<svg class="ic" aria-hidden="true"><use href="#${n}"/></svg>`,wa=(n,t)=>'https://wa.me/'+n+'?text='+encodeURIComponent(t);
+  const det=$('det'),body=$('detBody');let volver=null;
+  const lista=a=>'<ul class="det-list">'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';
+  const cab=(icono,titulo)=>`<div class="det-head"><div class="det-ico">${ic(icono)}</div><h3 id="detT">${esc(titulo)}</h3></div>`;
+  const icono=c=>c.querySelector('.ic use, .big use').getAttribute('href').slice(1);
+  const botonPedido=n=>`<button class="det-go line${selected.has(n)?' added':''}" type="button" data-add="${n}">${selected.has(n)?'<span>✓</span> Agregado':'<span>+</span> Agregar al pedido'}</button>`;
+
+  function verServicio(k){
+    const d=SERV[k],c=$('svc-'+d.n),t=c.querySelector('h3').textContent,p=c.querySelector('p').textContent;
+    let h=cab(icono(c.querySelector('.svc-icon')),t);
+    if(k==='cartera'){
+      h+=`<p>¿Le están cobrando una deuda? Marque lo que le pasa y consulte su caso.</p>
+        <h4 id="detCasos">¿Qué le está pasando?</h4>
+        <div class="det-cases" role="group" aria-labelledby="detCasos">${CASOS.map((x,i)=>`<label class="det-case"><input type="checkbox" value="${i}"><span><b>${x[0]}</b><small>${x[1]}</small></span></label>`).join('')}</div>
+        <p class="det-err" id="detErr" role="alert"></p>
+        <div class="det-cta"><button class="det-go gold" type="button" id="detCaso">Consultar mi caso ${ic('i-arrow')}</button></div>
+        <p style="font-size:.88rem;margin-top:.8rem">Le responde ELHYAI Estudio Jurídico por WhatsApp.</p>
+        <div class="det-emp"><h4>¿Es su empresa la que necesita cobrar?</h4><p>${esc(p)}</p><div class="det-cta">${botonPedido(0)}</div></div>`;
+    }else{
+      h+=`<p>${esc(p)}</p><h4>Qué incluye</h4>${lista(d.inc)}`;
+      h+=`<div class="det-cta det-foot"><a class="det-go" target="_blank" rel="noopener" href="${wa(WAC,'Hola Christian, quiero información sobre el servicio: '+t+'.')}">Consultar por WhatsApp ${ic('i-ext')}</a>${botonPedido(d.n)}</div>`;
+    }
+    abrir(h);
+  }
+  function verProyecto(c){
+    const t=c.querySelector('h3').textContent,d=PROY[t]||[],a=c.querySelector('.proj-cta');
+    let h=cab(icono(c.querySelector('.proj-vis')),t)+c.querySelector('.proj-tags').outerHTML+`<p>${esc(c.querySelector('p').textContent)}</p>`;
+    if(d.length)h+='<h4>Funciones principales</h4>'+lista(d);
+    h+=`<div class="det-cta det-foot"><a class="det-go" target="_blank" rel="noopener" href="${esc(a.href)}">${esc(a.textContent.trim())} ${ic('i-ext')}</a></div>`;
+    abrir(h);
+  }
+  function abrir(h){
+    if(!det.classList.contains('open')){volver=document.activeElement;det.classList.add('open');document.body.style.overflow='hidden';if(window.__lenis)window.__lenis.stop();}
+    body.innerHTML=h;body.scrollTop=0;$('detX').focus({preventScroll:true});
+  }
+  function cerrar(){
+    if(!det.classList.contains('open'))return;
+    det.classList.remove('open');body.innerHTML='';document.body.style.overflow='';if(window.__lenis)window.__lenis.start();
+    if(volver&&volver.focus)volver.focus({preventScroll:true});
+  }
+
+  document.querySelectorAll('.service-card[data-svc]').forEach(c=>c.addEventListener('click',e=>{if(!e.target.closest('.service-add-btn'))verServicio(c.dataset.svc);}));
+  document.querySelectorAll('.proj').forEach(c=>c.addEventListener('click',e=>{if(!e.target.closest('.proj-cta'))verProyecto(c);}));
+  $('detX').addEventListener('click',cerrar);
+  det.addEventListener('click',e=>{
+    if(e.target===det)return cerrar();
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.add){
+      const n=+b.dataset.add,cb=document.querySelector('#svc-'+n+' .service-add-btn');
+      toggleService(n,cb||b);const on=selected.has(n);
+      b.classList.toggle('added',on);b.innerHTML=on?'<span>✓</span> Agregado':'<span>+</span> Agregar al pedido';
+    }else if(b.id==='detCaso'){
+      const m=[...body.querySelectorAll('.det-case input:checked')].map(x=>CASOS[x.value][0]);
+      if(!m.length){$('detErr').textContent='Marque al menos una opción para consultar su caso.';return;}
+      window.open(wa(WAL,'Hola, me contacto desde el sitio web de ElhyAi. Quiero consultar mi caso:\n\n'+m.map(x=>'  • '+x).join('\n')+'\n\n¿Me pueden orientar?'),'_blank');
+    }
+  });
+  det.addEventListener('change',()=>{const e=$('detErr');if(e)e.textContent='';});
+  document.addEventListener('keydown',e=>{
+    if(!det.classList.contains('open'))return;
+    if(e.key==='Escape')return cerrar();
+    if(e.key!=='Tab')return;
+    const f=[...det.querySelectorAll('button,a[href],input')],a=document.activeElement,i=f.indexOf(a);
+    if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus();}
+    else if(!e.shiftKey&&(i===f.length-1||i<0)){e.preventDefault();f[0].focus();}
+  });
+})();
+</script>
+
+<!-- ============================================================
      ASISTENTE VIRTUAL — respuestas preprogramadas
      ============================================================ -->
 <script>
@@ -1909,7 +2087,7 @@ function sendOrderToWhatsApp(){
       const lab=e.target.closest('[data-cursor]');
       if(lab){ring.classList.add('is-label');ring.classList.remove('is-link');label.textContent=lab.dataset.cursor;return;}
       ring.classList.remove('is-label');
-      ring.classList.toggle('is-link',!!e.target.closest('a,button,.cert-thumb,select,label'));
+      ring.classList.toggle('is-link',!!e.target.closest('a,button,.cert-thumb,select,label:not(.det-case)'));
     });
   }
 
@@ -2012,9 +2190,11 @@ function sendOrderToWhatsApp(){
     tr.addEventListener('scroll',upd,{passive:true});upd();
     let down=false,sx=0,sl=0,moved=0;
     tr.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=0;sx=e.clientX;sl=tr.scrollLeft;});
-    window.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;moved=Math.abs(dx);if(moved>5)tr.classList.add('dragging');tr.scrollLeft=sl-dx;});
-    window.addEventListener('pointerup',()=>{if(!down)return;down=false;tr.classList.remove('dragging');});
-    tr.addEventListener('click',e=>{if(moved>5){e.preventDefault();e.stopPropagation();}},true);
+    window.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;moved=Math.max(moved,Math.abs(dx));if(moved<=12)return;tr.classList.add('dragging');tr.scrollLeft=sl-dx;});
+    ['pointerup','pointercancel'].forEach(t=>window.addEventListener(t,()=>{if(!down)return;down=false;tr.classList.remove('dragging');}));
+    tr.addEventListener('dragstart',e=>e.preventDefault());
+    let boton=null;tr.addEventListener('pointerdown',e=>{boton=e.target.closest('.proj-cta');});
+    tr.addEventListener('click',e=>{const b=boton;boton=null;if(e.detail===0)return;if(b&&moved<=12&&!b.contains(e.target)){e.preventDefault();e.stopPropagation();b.click();return;}if(moved>12){e.preventDefault();e.stopPropagation();}},true);
   })();
 
   /* ---------- Brillo que sigue al mouse en tarjetas de servicio ---------- */
@@ -2046,12 +2226,13 @@ function sendOrderToWhatsApp(){
   let pageLoaded=document.readyState==='complete';
   window.addEventListener('load',()=>pageLoaded=true);
   const maxWait=setTimeout(()=>pageLoaded=true,1200);
-  gsap.to(prog,{v:85,duration:visto?.01:.45,ease:'power2.out',onUpdate:paint,onComplete:waitLoad});
+  if(loader)gsap.to(prog,{v:85,duration:visto?.01:.45,ease:'power2.out',onUpdate:paint,onComplete:waitLoad});
   function paint(){num.textContent=Math.round(prog.v);bar.style.transform=`scaleX(${prog.v/100})`;}
   function waitLoad(){if(pageLoaded){clearTimeout(maxWait);gsap.to(prog,{v:100,duration:visto?.01:.2,ease:'power1.inOut',onUpdate:paint,onComplete:outro});}else setTimeout(waitLoad,80);}
-  if(lenis)lenis.stop();
-  window.scrollTo(0,0);
+  if(loader){if(lenis)lenis.stop();window.scrollTo(0,0);}
   function outro(){
+    // Desde la segunda carga: se retira la cortina y la portada entra de inmediato.
+    if(visto){loader.remove();if(lenis)lenis.start();ScrollTrigger.refresh();heroIn();return;}
     gsap.timeline({onComplete:()=>{loader.remove();if(lenis)lenis.start();ScrollTrigger.refresh();}})
       .to('.ld-mid,.ld-top,.ld-bar',{y:-30,opacity:0,duration:visto?.01:.25,ease:'power2.in'})
       .to(loader,{yPercent:-100,duration:visto?.2:.6,ease:'expo.inOut'},'-=.1')
@@ -2059,9 +2240,12 @@ function sendOrderToWhatsApp(){
   }
 
   /* ---------- Entrada del hero ---------- */
-  gsap.set('.hl-line>span',{yPercent:115});
-  gsap.set('[data-hero]',{y:30,opacity:0});
-  gsap.set('#artCard',{scale:.85,opacity:0});
+  // Sin cortina (el seguro ya mostró la portada) no se oculta nada.
+  if(loader){
+    gsap.set('.hl-line>span',{yPercent:115});
+    gsap.set('[data-hero]',{y:30,opacity:0});
+    gsap.set('#artCard',{scale:.85,opacity:0});
+  }
   function heroIn(){
     gsap.timeline()
       .to('.hl-line>span',{yPercent:0,duration:1.1,stagger:.1,ease:'expo.out'})
